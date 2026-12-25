@@ -33,7 +33,7 @@ def test_rerooting_matches_the_per_root_computation_and_rc_equals_distance_on_tr
         rc, dc, ecc = A.tree_scores(tree)
         assert rc == pytest.approx(A.rumor_centrality_log(tree)) and dc == A.distance_sums(tree) and ecc == A.eccentricities(tree)
         sets = A.estimate_sets(tree)
-        assert sets["Rumor Centrality"] == sets["Distanzzentralität"]                      # auf Bäumen dasselbe Maß
+        assert sets["Rumor Centrality"] == sets["Distanzzentralität"]                      # auf Bäumen dieselben besten Kandidaten
 
 
 def test_distance_sums_and_eccentricities_against_networkx():

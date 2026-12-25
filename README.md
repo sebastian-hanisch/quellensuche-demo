@@ -9,22 +9,22 @@ In einem Netz von Subunternehmern und Lieferanten ist ein Befall aufgetreten. Er
 
 ## Kernfrage
 
-**Wo hat es angefangen, und wo geht es nicht mehr?** Der Hook ist ein **Grenzenbefund**: auf der Linie versagt der Schätzer (der Satz von Shah und Zaman), in Netzen mit stark schwankendem Grad trifft die Rumor Centrality die Quelle nicht über Zufall (das Jordan-Zentrum im skalenfreien Netz bei 10 % etwa 1,6-fach), aber der Schätzer liegt näher an ihr, und **mehr Befallene verschlechtern die Treffer** (bei 250 Knoten).
+**Wo hat es angefangen, und wo geht es nicht mehr?** Der Hook ist ein **Grenzenbefund**: auf der Linie versagt der Schätzer (der Satz von Shah und Zaman), in Netzen mit stark schwankendem Grad trifft die Rumor Centrality (hier als BFS-Näherung ohne den Gewichtsfaktor aus dem Paper) die Quelle nicht über Zufall (das Jordan-Zentrum im skalenfreien Netz bei 10 % etwa 1,6-fach), aber der Schätzer liegt näher an ihr, und **mehr Befallene verschlechtern die Treffer** (bei 250 Knoten).
 
 ## Befunde und Korrekturen gegenüber dem Plan
 
-- **Auf Bäumen sind Rumor Centrality und Distanzzentralität dasselbe Maß** (gleiche Kandidaten in jeder Zelle der Messung; die Vermutung im Gesamtplan, sie nacheinander gegeneinander antreten zu lassen, entfällt dort). Die Rumor Centrality zählt genau die Reihenfolgen, in denen der Befall von einem Kandidaten aus die Menge erreichen kann (Zählung aller Reihenfolgen auf 60 Zufallsbäumen bestätigt).
+- **Auf Bäumen haben Rumor Centrality und Distanzzentralität dieselben besten Kandidaten** (Shah und Zaman; gleiche Kandidaten in jeder Zelle der Messung; die Rangfolge der übrigen Knoten kann abweichen; die Vermutung im Gesamtplan, sie nacheinander gegeneinander antreten zu lassen, entfällt dort). Die Rumor Centrality zählt genau die Reihenfolgen, in denen der Befall von einem Kandidaten aus die Menge erreichen kann (Zählung aller Reihenfolgen auf 60 Zufallsbäumen bestätigt).
 - **Der Satz zur Linie stimmt:** auf der Linie fällt die Trefferquote der Rumor Centrality von 25,7 % bei 10 auf 6,2 % bei 200 Befallenen (etwa wie 1/√*n*), bei Verzweigung *d* = 3 von 32,2 % auf 23,3 %, bei *d* = 4 und 5 bleibt sie bei 27,3 % bzw. 28,1 %: ab *d* = 3 bleibt sie bei etwa einem Viertel bis einem Drittel.
-- **Rumor Centrality ist auf Netzen mit Kreisen nicht besser als die Distanzzentralität** (Plan-Vermutung nach der Simulation bei Shah und Zaman nicht bestätigt): bei 30 % Befallenen trifft die Distanz im Zufallsnetz 6,3 % gegen 4,9 %, im Gitter 5,5 % gegen 3,0 %, im Ring mit Abkürzungen **7,9 % gegen 2,6 %** (BFS-Baum je Kandidat als Näherung).
-- **Quelle in heavy-tailed Netzen:** die Trefferquote liegt bei Zufall oder darunter (Potenzgesetz-Netz bei 10 % befallen: Rumor Centrality **0,4 %** gegen 4,0 % bei Zufall, weil sie Hubs wählt), der **Abstand** zur Quelle ist aber deutlich kleiner als bei Zufall (skalenfrei 1,77 gegen 2,33).
+- **Rumor Centrality ist auf Netzen mit Kreisen nicht besser als die Distanzzentralität** (Plan-Vermutung nach der Simulation bei Shah und Zaman nicht bestätigt): bei 30 % Befallenen trifft die Distanz im Zufallsnetz 6,3 % gegen 4,9 %, im Gitter 5,5 % gegen 3,0 %, im Ring mit Abkürzungen **7,9 % gegen 2,6 %** (BFS-Baum je Kandidat als Näherung, ohne den Faktor aus Gl. 8 von Shah und Zaman).
+- **Quelle in Netzen mit stark schwankendem Grad:** die Rumor Centrality (in der BFS-Näherung) trifft seltener als Zufall (bei 10 % befallen im Potenzgesetz-Netz **0,4 %** gegen 4,0 %, im skalenfreien Netz 2,4 % gegen 4,0 %), ihr **Abstand** zur Quelle ist aber kleiner als bei Zufall (skalenfrei 1,77 gegen 2,33). Das Jordan-Zentrum trifft im skalenfreien Netz bei 10 % 6,6 % gegen 4,0 %.
 - **Mehr Befallene (bei 250 Knoten) verbessern die Trefferquote nicht, sie sinkt:** im Zufallsnetz von 26,5 % bei 10 auf 1,0 % bei 150 Befallenen (Abstand 1,07 → 2,68), im Ring von 21,1 % auf 0,1 % (Abstand 0,92 → 4,22). Der Plan fragte „ab welcher Größe ist die Quelle erkennbar“; die Richtung war falsch.
 - **Auch das Bayes-Optimum verfehlt die Quelle meist:** auf kleinen Netzen (9 Betriebe) trifft es mit 4 bis 6 Befallenen 43,5 % bis 30,8 %, die Rumor Centrality 29,3 % bis 19,7 %, Zufall 25,0 % bis 16,7 %.
-- **Fehlende Beobachtungen zerlegen die Menge:** bei 80 % bzw. 50 % beobachteten Befallenen bleiben im Zufallsnetz 96 % bzw. 66 % der Beobachteten in der größten zusammenhängenden Gruppe. Die Quelle liegt oft nicht in der ausgewerteten Gruppe (bei 50 % Beobachtung in 41 % der Läufe); die Trefferquote fällt dadurch von 6,2 % auf 2,6 % bzw. 3,2 %.
+- **Fehlende Beobachtungen zerlegen die Menge:** bei 80 % bzw. 50 % beobachteten Befallenen bleiben im Zufallsnetz 96 % bzw. 66 % der Beobachteten in der größten zusammenhängenden Gruppe. Die Quelle liegt oft nicht in der ausgewerteten Gruppe (im Zufallsnetz bei 50 % Beobachtung in 59 % der Läufe); die Trefferquote fällt dadurch von 6,2 % auf 2,6 % bzw. 3,2 %.
 - **Rundungsfehler bei Gleichständen:** das Runden auf feste Stellen trennt zwei mathematisch gleiche Zentren (ln *R* weicht um etwa 1e-11 ab) und ließ Rumor Centrality und Distanz auf 3-regulären Bäumen scheinbar abweichen (40 von 3 000 Bäumen); jetzt gilt eine relative Toleranz (Regressionstest).
 
 ## Modell
 
-SI als Eden-Wachstum: in jedem Schritt springt der Befall über eine gleichverteilt gewählte Randkante. Beobachtet wird die Menge der Befallenen (bei unvollständiger Beobachtung eine zufällige Teilmenge, ausgewertet wird ihre größte zusammenhängende Gruppe). **Rumor Centrality:** *R*(*v*) = *n*! / Π<sub>*u*</sub> *T*<sub>*u*</sub><sup>*v*</sup> mit den Teilbaumgrößen bei Wurzel *v* (im Logarithmus, auf Bäumen über Umwurzeln in O(*n*), sonst mit dem BFS-Baum je Kandidat); **Distanzzentralität:** kleinste Abstandssumme; **Jordan-Zentrum:** kleinste Exzentrizität; **Zufall:** ein beliebiger Befallener. **Treffer:** 1/*k* bei *k* gleich guten Kandidaten, wenn die Quelle darunter ist. **Abstand:** mittlerer Abstand der Kandidaten zur Quelle im ganzen Netz. **Bayes-Optimum** (nur kleine Netze): die Quelle mit der größten Wahrscheinlichkeit der beobachteten Menge, exakt durch Teilmengen-Rechnung.
+SI als Eden-Wachstum: in jedem Schritt springt der Befall über eine gleichverteilt gewählte Randkante. Beobachtet wird die Menge der Befallenen (bei unvollständiger Beobachtung eine zufällige Teilmenge, ausgewertet wird ihre größte zusammenhängende Gruppe). **Rumor Centrality:** *R*(*v*) = *n*! / Π<sub>*u*</sub> *T*<sub>*u*</sub><sup>*v*</sup> mit den Teilbaumgrößen bei Wurzel *v* (im Logarithmus, auf Bäumen über Umwurzeln in O(*n*), sonst mit dem BFS-Baum je Kandidat und ohne den Faktor P(σ*|*v*), den Shah und Zaman in Gl. 8 zusätzlich verwenden); **Distanzzentralität:** kleinste Abstandssumme; **Jordan-Zentrum:** kleinste Exzentrizität; **Zufall:** ein beliebiger Befallener. **Treffer:** 1/*k* bei *k* gleich guten Kandidaten, wenn die Quelle darunter ist. **Abstand:** mittlerer Abstand der Kandidaten zur Quelle im ganzen Netz. **Bayes-Optimum** (nur kleine Netze): die Quelle mit der größten Wahrscheinlichkeit der beobachteten Menge, exakt durch Teilmengen-Rechnung.
 
 ## Methodik
 
@@ -39,7 +39,7 @@ SI als Eden-Wachstum: in jedem Schritt springt der Befall über eine gleichverte
 
 ## Befunde (gemessen, keine Behauptungen)
 
-Alle Zahlen stehen in `tests/test_claims.py`. Netze der Messreihen: die acht festen Netze `SWEEP_SEEDS` je Zelle, *n* = 250, *c* = 6, je Netz 100 Läufe (800 Läufe je Zelle; Bäume 1 000 Läufe je Zelle), Quelle je Lauf zufällig; Trefferquote in Prozent, Abstand in Schritten.
+Alle Zahlen stehen in `tests/test_claims.py`. Netze der Messreihen: die acht festen Netze `SWEEP_SEEDS` je Zelle, *n* = 250 (Gitter: 16 × 16 = 256), *c* = 6, je Netz 100 Läufe (800 Läufe je Zelle; Bäume 1 000 Läufe je Zelle), Quelle je Lauf zufällig; Trefferquote in Prozent, Abstand in Schritten.
 
 | Frage | Befund |
 |---|---|
@@ -170,9 +170,9 @@ Das Jordan-Zentrum trifft bei Verzweigung ab 3 seltener (Prozent):
 | | Hypothese | Ergebnis |
 |---|---|---|
 | H1 | *R*(*v*) zählt die Infektionsreihenfolgen ab *v* | ✅ 60 Zufallsbäume, jede Wurzel, 0 Abweichungen |
-| H2 | Auf Bäumen sind Rumor Centrality und Distanzzentralität dasselbe Maß | ✅ gleiche Kandidaten in jeder Zelle (20 Zellen mit je 1 000 Läufen); Voraussetzung ist die Toleranz bei Gleichständen |
+| H2 | Auf Bäumen nennen Rumor Centrality und Distanzzentralität dieselben Kandidaten | ✅ gleiche Kandidaten in jeder Zelle (20 Zellen mit je 1 000 Läufen); Voraussetzung ist die Toleranz bei Gleichständen |
 | H3 | Satz nach Shah und Zaman: auf der Linie geht die Trefferquote gegen 0, bei schnellerem Wachstum bleibt sie positiv | ✅ Linie 25,7 % → 6,2 %, *d* ≥ 3 bleibt bei 23,3 % bis 28,1 % bei 200 Befallenen |
-| H4 | Rumor Centrality schlägt Distanzzentralität auf allgemeinen Netzen | ❌ bei 30 % befallen in allen sechs Netztypen nicht besser, im Ring 2,6 % gegen 7,9 % |
+| H4 | Rumor Centrality schlägt Distanzzentralität auf allgemeinen Netzen | ❌ (BFS-Näherung ohne Gl.-8-Faktor) bei 30 % befallen in allen sechs Netztypen nicht besser, im Ring 2,6 % gegen 7,9 % |
 | H5 | In Netzen mit stark schwankendem Grad ist die Quelle erkennbar | ❌ Rumor Centrality nicht über Zufall (Potenzgesetz 0,4 % gegen 4,0 %; das Jordan-Zentrum im skalenfreien Netz bei 10 % 1,6-fach), aber Abstand kleiner (1,58 gegen 2,23) |
 | H6 | Der Bayes-Schätzer liegt weit über den Heuristiken | ⚠ 43,5 % gegen 29,3 % (Rumor Centrality) und 25,0 % (Zufall) bei 4 Befallenen; nur 9 Betriebe |
 | H7 | Mit mehr Befallenen steigt die Trefferquote | ❌ sie fällt bei 250 Knoten (Zufallsnetz 26,5 % → 1,0 %) |
@@ -180,13 +180,13 @@ Das Jordan-Zentrum trifft bei Verzweigung ab 3 seltener (Prozent):
 
 ## Ehrliche Grenzen
 
-- **SI mit gleicher Rate je Randkante, vollständige Beobachtung der Menge, ein einzelner Ursprung, bekanntes Netz.** Mit Genesung (SIR), verschiedenen Raten oder mehreren Quellen sind Wahrscheinlichkeiten und Schätzer andere; die Rumor Centrality ist nur für gleiche Raten auf bestimmten Bäumen der Maximum-Likelihood-Schätzer.
-- **BFS-Baum auf Netzen mit Kreisen** ist eine Näherung der Rumor Centrality; die Demo findet sie dort nicht besser als die Distanz. Ob eine andere Näherung (alle Spannbäume, Belief Propagation) mehr leistet, ist nicht gemessen.
+- **SI mit gleicher Rate je Randkante, vollständige Beobachtung der Menge, ein einzelner Ursprung, bekanntes Netz.** Mit Genesung (SIR), verschiedenen Raten oder mehreren Quellen sind Wahrscheinlichkeiten und Schätzer andere; die Rumor Centrality ist nur für gleiche Raten auf regulären Bäumen der Maximum-Likelihood-Schätzer.
+- **BFS-Baum auf Netzen mit Kreisen** ist eine Näherung der Rumor Centrality. Der Schätzer von Shah und Zaman für allgemeine Graphen (Gl. 8) gewichtet R(v) zusätzlich mit der Wahrscheinlichkeit der BFS-Reihenfolge; die Demo lässt diesen Faktor weg, ihre Befunde auf Netzen mit Kreisen (auch Potenzgesetz und skalenfrei) gelten für diese Variante. Was der Faktor oder eine andere Näherung (alle Spannbäume, Belief Propagation) ändern würde, ist nicht gemessen.
 - **Eden-Wachstum zählt Schritte, nicht Zeit;** Beobachter mit Zeitstempeln (Pinto, Thiran, Vetterli 2012) sind ein anderes Verfahren und nur als Ausblick genannt.
 - **Stichproben:** Mittel über 800 bzw. 1 000 Läufe je Zelle und acht feste Netze; die Streuung zwischen den Netzen ist nicht ausgewiesen. Exakt gerechnet ist nur das Netz mit 9 Betrieben (8 Netze).
 - **Unvollständige Beobachtung** ist als Grenzenversuch gebaut (größte zusammenhängende Gruppe), nicht als Verfahren für fehlende Daten.
 - **Preset-Läufe** sind einzelne Läufe (ein Zufallsereignis); die Aussagen der Presets stützen die Messreihen darüber.
-- **Literatur:** Shah und Zaman, IEEE Transactions on Information Theory 57(8), 2011, S. 5163–5181, nachgeschlagen (Modell SI; die arXiv-Fassung rechnet mit einer SIR-Variante); Pinto, Thiran, Vetterli (PRL 2012) nur als Ausblick, Artikelnummer nicht geprüft; die Arbeiten selbst sind nicht vollständig gelesen.
+- **Literatur:** Shah und Zaman, IEEE Transactions on Information Theory 57(8), 2011, S. 5163–5181, gelesen als arXiv:0909.4370 (Modell SI, dort als Variante von SIR bezeichnet; Schätzer und Sätze); Pinto, Thiran, Vetterli, Physical Review Letters 109, 068702 (2012), nur als Ausblick, gelesen als arXiv:1208.2534 (Einleitung, Modell).
 
 ## Verifikation
 

@@ -7,6 +7,7 @@ Nachkommastellen, die Bänder 0,0006 und 0,006 fangen die Rundung."""
 from functools import lru_cache
 
 import pytest
+from conftest import random_tree
 
 import qsu_algorithm as A
 import qsu_constants as C
@@ -179,7 +180,7 @@ EXPECT = {'meta': {'runs': 100, 'tree_runs': 1000},
  'E5': [{'ni': 4, 'hits': {'Bayes': 0.435, 'Rumor Centrality': 0.293, 'Distanzzentralität': 0.293, 'Jordan-Zentrum': 0.293, 'Zufall': 0.25}, 'bayes_wins': 8},
         {'ni': 5, 'hits': {'Bayes': 0.37, 'Rumor Centrality': 0.238, 'Distanzzentralität': 0.238, 'Jordan-Zentrum': 0.223, 'Zufall': 0.2}, 'bayes_wins': 8},
         {'ni': 6, 'hits': {'Bayes': 0.308, 'Rumor Centrality': 0.197, 'Distanzzentralität': 0.194, 'Jordan-Zentrum': 0.183, 'Zufall': 0.167}, 'bayes_wins': 8}],
- 'presets': {'Zufallsnetz: die Quelle liegt in der Mitte (Voreinstellung)': {'n': 150,
+ 'presets': {'Zufallsnetz: knapp daneben (Voreinstellung)': {'n': 150,
                                                                              'm': 450,
                                                                              'ni': 30,
                                                                              'obs': 30,
@@ -423,3 +424,34 @@ def test_the_shortest_run_helpers_agree_with_the_oracle_identity():
     sub, _ = A.grow_regular_tree(3, 12, ev._rng(1, 1))
     rc, dc, ecc = A.scores(sub)
     assert A.argmax_set(rc) == A.argmax_set(dc, -1)
+
+
+# --- Aussagen zur Beobachtung und zur Rangfolge -------------------------------------------------------------------------------------------------------
+
+
+def test_source_is_often_outside_the_evaluated_group_at_half_observation():
+    """README: im Zufallsnetz liegt die Quelle bei 50 % Beobachtung in 59 % der Läufe nicht in der ausgewerteten Gruppe (474 von 800)."""
+    outside = total = 0
+    for seed in SW:
+        adj = ev.make_instance(C.T_RANDOM, 250, 6, seed, layout=False).adj
+        ni = int(round(0.3 * len(adj)))
+        for r in range(RUNS):
+            rng = ev._rng(seed, 50, r, 4)
+            source = int(rng.integers(len(adj)))
+            order = A.grow(adj, source, ni, rng)
+            nodes = ev.evaluate_order(adj, source, order, 0.5, rng)[1]
+            outside += source not in nodes
+            total += 1
+    assert (outside, total) == (474, 800)
+
+
+def test_on_trees_distance_and_rumor_centrality_agree_on_the_best_but_not_on_the_ranking():
+    rng = ev._rng(1, 2, 3)
+    discordant = 0
+    for _ in range(300):
+        tree = random_tree(rng, 9)
+        rc, dc, _ecc = A.scores(tree)
+        sets = A.estimate_sets(tree)
+        assert sets[RC] == sets[DC]
+        discordant += any(rc[i] > rc[j] + 1e-9 and dc[i] > dc[j] for i in range(9) for j in range(9))
+    assert discordant > 0

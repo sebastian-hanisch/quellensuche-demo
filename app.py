@@ -107,7 +107,7 @@ st.markdown(
     """
 **Achtes Stück** der Reihe „Netzwerkanalyse“, im Ausbreitungs-Arm das **inverse Problem** zu den Stücken 5 bis 7: dort war die Quelle gegeben und der Verlauf gesucht, hier ist der Endzustand gegeben und die **Quelle** gesucht. In einem Netz von Subunternehmern und Lieferanten ist ein **Befall** aufgetreten (Schadsoftware, ein Qualitätsproblem). Sie sehen, welche Betriebe befallen sind, aber nicht, wo es angefangen hat. Die Demo stellt die **Rumor Centrality** (Shah und Zaman 2011) der **Distanzzentralität**, dem **Jordan-Zentrum** und dem **Zufallstipp** gegenüber; die [Kaskaden-Demo](https://sebastianhanisch-kaskaden-demo.streamlit.app/) rechnet die Ausbreitung in Vorwärtsrichtung.
 
-Die Kernfrage: **Wo hat es angefangen, und wo geht es nicht mehr?** Der Hook ist ein **Grenzenbefund**, kein Verfahrenserfolg: auf der Linie versagt der Schätzer, in Netzen mit stark schwankendem Grad trifft er die Quelle kaum über Zufall, und **mehr Befallene (bei 250 Knoten) helfen nicht**. Die Ergebnisse sind **Modellbefunde**, keine Aussagen über die Wirklichkeit.
+Die Kernfrage: **Wo hat es angefangen, und wo geht es nicht mehr?** Der Hook ist ein **Grenzenbefund**, kein Verfahrenserfolg: auf der Linie versagt der Schätzer, in den gemessenen Netzen mit stark schwankendem Grad trifft er (als BFS-Näherung) die Quelle kaum über Zufall, und **mehr Befallene (bei 250 Knoten) helfen nicht**. Die Ergebnisse sind **Modellbefunde**, keine Aussagen über die Wirklichkeit.
 
 Weiter unten: fünf Experimente (**🔬**), der Abschnitt **🚧 Wo die Annahmen enden** und der Expander **📐 Mathematische Formulierung**.
 """
@@ -126,8 +126,8 @@ with st.expander("So funktioniert die Quellensuche", expanded=True):
         """
 | Schätzer | Was er nennt | Aufwand |
 |---|---|---|
-| **Rumor Centrality** | den Betrieb, von dem aus die meisten Reihenfolgen die beobachtete Menge erzeugen (auf Bäumen der Maximum-Likelihood-Schätzer; auf anderen Netzen mit dem BFS-Baum je Kandidat genähert) | ein BFS je Kandidat |
-| **Distanzzentralität** | den Betrieb mit der kleinsten Summe der Abstände zu allen Befallenen (auf Bäumen dasselbe wie die Rumor Centrality) | ein BFS je Kandidat |
+| **Rumor Centrality** | den Betrieb, von dem aus die meisten Reihenfolgen die beobachtete Menge erzeugen (auf regulären Bäumen der Maximum-Likelihood-Schätzer; auf Netzen mit Kreisen mit dem BFS-Baum je Kandidat genähert, ohne den Gewichtsfaktor aus dem Paper) | ein BFS je Kandidat |
+| **Distanzzentralität** | den Betrieb mit der kleinsten Summe der Abstände zu allen Befallenen (auf Bäumen dieselben besten Kandidaten wie die Rumor Centrality) | ein BFS je Kandidat |
 | **Jordan-Zentrum** | den Betrieb mit dem kleinsten größten Abstand zu einem Befallenen | ein BFS je Kandidat |
 | **Zufall** | einen beliebigen Befallenen | keiner |
         """
@@ -269,11 +269,11 @@ st.markdown(
     """
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
-| **SI mit gleicher Rate je Randkante** | Jede Partnerschaft überträgt gleich schnell, der Befall springt nacheinander. Mit unterschiedlichen Raten, Genesung (SIR) oder echten Zeiten ändern sich Wahrscheinlichkeiten und Schätzer; die Rumor Centrality ist nur für gleiche Raten auf bestimmten Bäumen der Maximum-Likelihood-Schätzer. | – |
+| **SI mit gleicher Rate je Randkante** | Jede Partnerschaft überträgt gleich schnell, der Befall springt nacheinander. Mit unterschiedlichen Raten, Genesung (SIR) oder echten Zeiten ändern sich Wahrscheinlichkeiten und Schätzer; die Rumor Centrality ist nur für gleiche Raten auf regulären Bäumen der Maximum-Likelihood-Schätzer. | – |
 | **Vollständige Beobachtung der Menge** | Fehlt ein Teil der Befallenen, zerfällt die Menge; das Verfahren ist dafür nicht gebaut (Experiment 4 zeigt das als Grenze). Beobachter mit Zeitstempeln (Pinto, Thiran, Vetterli 2012) sind ein anderes Verfahren. | – |
-| **Ein einzelner Ursprung** | Zwei Quellen in verschiedenen Teilen des Netzes verwirren alle Schätzer. | – |
+| **Ein einzelner Ursprung** | Die Schätzer suchen genau eine Quelle; was sie bei zwei Quellen nennen, ist hier nicht gemessen. | – |
 | **Bekanntes Netz** | Die Schätzer kennen alle Partnerschaften der Betriebe. | – |
-| **BFS-Baum auf Netzen mit Kreisen** | Nur auf Bäumen zählt die Rumor Centrality alle Reihenfolgen genau; auf anderen Netzen ist sie eine Näherung, und die Demo findet sie dort nicht besser als die Distanzzentralität. | – |
+| **BFS-Baum auf Netzen mit Kreisen** | Nur auf Bäumen zählt die Rumor Centrality alle Reihenfolgen genau; auf anderen Netzen ist sie eine Näherung (BFS-Baum je Kandidat, ohne den Faktor aus Gl. 8 von Shah und Zaman), und die Demo findet sie dort nicht besser als die Distanzzentralität. | – |
 | **Eden-Wachstum zählt Schritte, nicht Zeit** | Die Reihenfolge der Sprünge ist die einer Rate-Dynamik; absolute Zeiten gehen nicht ein. | Stück 13 (zeitliche Netze) |
 | **Stichproben** | Trefferquoten sind Mittel über 100 bis 150 Läufe je Zelle und vier feste Netze je Typ; die Streuung zwischen den Netzen ist nicht ausgewiesen. Exakt gerechnet ist nur das kleine Netz mit 9 Betrieben. | – |
 | **Modellbefund** | Die Demo zeigt Verhalten im Modell, nicht die Wirkung in der Wirklichkeit. Wer den Ursprung kennt, kann gezielt eindämmen. | Stück 7 (Eindämmung) |
@@ -303,15 +303,15 @@ Die Demo rechnet das exakt für kleine Netze (Experiment 5).
 
 $$R(v) = \frac{n!}{\prod_{u} T_u^v}$$
 
-die Zahl der Reihenfolgen, in denen der Befall von $v$ aus die Menge erreichen kann. Auf regulären Bäumen haben alle Reihenfolgen dieselbe Wahrscheinlichkeit, $R$ ist dort der Maximum-Likelihood-Schätzer. Beim Umwurzeln von $p$ auf einen Nachbarn $c$ gilt
+die Zahl der Reihenfolgen, in denen der Befall von $v$ aus die Menge erreichen kann. Auf regulären Bäumen haben alle Reihenfolgen dieselbe Wahrscheinlichkeit, $R$ ist dort der Maximum-Likelihood-Schätzer. Auf Netzen mit Kreisen rechnet die Demo $R$ auf dem BFS-Baum je Kandidat. Der Schätzer von Shah und Zaman für allgemeine Graphen (Gl. 8) multipliziert zusätzlich mit der Wahrscheinlichkeit der BFS-Reihenfolge; diesen Faktor lässt die Demo weg, und was er ändern würde, ist nicht gemessen. Beim Umwurzeln von $p$ auf einen Nachbarn $c$ gilt
 
 $$R(c) = R(p)\,\frac{T_c^p}{n - T_c^p}$$
 
-**Distanzzentralität.** $\hat v = \arg\min_v \sum_u d(v, u)$; auf Bäumen ist das dieselbe Rangfolge wie bei $R$.
+**Distanzzentralität.** $\hat v = \arg\min_v \sum_u d(v, u)$; auf Bäumen hat sie dieselben besten Kandidaten wie $R$ (Shah und Zaman: Rumor- und Distanzzentrum eines Baums fallen zusammen); die Rangfolge der übrigen Knoten kann abweichen.
 
 **Literatur.**
-- Shah, D., Zaman, T. (2011): *Rumors in a Network: Who's the Culprit?* IEEE Transactions on Information Theory 57(8), 5163–5181.
-- Pinto, P. C., Thiran, P., Vetterli, M. (2012): *Locating the Source of Diffusion in Large-Scale Networks.* Physical Review Letters (Ausblick: Beobachter mit Zeitstempeln).
+- Shah, D., Zaman, T. (2011): *Rumors in a Network: Who's the Culprit?* IEEE Transactions on Information Theory 57(8), 5163–5181 (gelesen als arXiv:0909.4370).
+- Pinto, P. C., Thiran, P., Vetterli, M. (2012): *Locating the Source of Diffusion in Large-Scale Networks.* Physical Review Letters 109, 068702 (Ausblick: Beobachter mit Zeitstempeln; gelesen als arXiv:1208.2534).
         """
     )
 

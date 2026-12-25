@@ -147,7 +147,7 @@ def _subtree_sizes(order, parent):
 
 
 def rumor_centrality_log(sub):
-    """ln R(v) für jeden Knoten v eines zusammenhängenden Teilgraphen: ln n! - Σ_u ln T_u^v, mit den Teilbaumgrößen des BFS-Baums mit Wurzel v. Auf Bäumen ist das der ML-Wert, sonst eine Näherung."""
+    """ln R(v) für jeden Knoten v eines zusammenhängenden Teilgraphen: ln n! - Σ_u ln T_u^v, mit den Teilbaumgrößen des BFS-Baums mit Wurzel v. Auf regulären Bäumen ist das der ML-Schätzer, auf Netzen mit Kreisen eine Näherung."""
     n = len(sub)
     lf = math.lgamma(n + 1)
     out = []

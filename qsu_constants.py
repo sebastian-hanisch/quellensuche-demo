@@ -35,7 +35,7 @@ LIVE_SEEDS = SWEEP_SEEDS[:4]                      # so viele feste Netze je Zell
 E_RC, E_DC, E_J, E_RAND = "Rumor Centrality", "Distanzzentralität", "Jordan-Zentrum", "Zufall"
 ESTIMATORS = (E_RC, E_DC, E_J, E_RAND)
 ESTIMATOR_HELP = {
-    E_RC: "Zählt für jeden Kandidaten die möglichen Reihenfolgen, in denen der Befall von ihm aus die beobachtete Menge erreichen kann (Shah und Zaman 2011); auf Bäumen der Maximum-Likelihood-Schätzer.",
+    E_RC: "Zählt für jeden Kandidaten die möglichen Reihenfolgen, in denen der Befall von ihm aus die beobachtete Menge erreichen kann (Shah und Zaman 2011); auf regulären Bäumen der Maximum-Likelihood-Schätzer.",
     E_DC: "Der Betrieb mit der kleinsten Summe der Abstände zu allen befallenen Betrieben.",
     E_J: "Der Betrieb mit dem kleinsten größten Abstand zu einem befallenen Betrieb (Jordan-Zentrum).",
     E_RAND: "Ein beliebiger befallener Betrieb.",
@@ -64,7 +64,7 @@ ESTIMATOR_COLORS = {E_RC: "#2F6B65", E_DC: "#6b5b95", E_J: "#c4623b", E_RAND: "#
 ESTIMATOR_SYMBOLS = {E_RC: "diamond", E_DC: "square", E_J: "triangle-up", E_RAND: "x"}
 
 PRESETS = {
-    "Zufallsnetz: die Quelle liegt in der Mitte (Voreinstellung)": {"netztyp": T_RANDOM, "n": DEFAULT_N, "c": DEFAULT_C, "seed": DEFAULT_SEED, "d": DEFAULT_D, "ni": DEFAULT_NI, "obs": DEFAULT_OBS},
+    "Zufallsnetz: knapp daneben (Voreinstellung)": {"netztyp": T_RANDOM, "n": DEFAULT_N, "c": DEFAULT_C, "seed": DEFAULT_SEED, "d": DEFAULT_D, "ni": DEFAULT_NI, "obs": DEFAULT_OBS},
     "Linie: der Satz": {"netztyp": T_TREE, "n": DEFAULT_N, "c": DEFAULT_C, "seed": DEFAULT_SEED, "d": 2, "ni": 100, "obs": DEFAULT_OBS},
     "Baum mit drei Partnern: es geht": {"netztyp": T_TREE, "n": DEFAULT_N, "c": DEFAULT_C, "seed": DEFAULT_SEED, "d": 3, "ni": 100, "obs": DEFAULT_OBS},
     "Skalenfrei: Treffer wie Zufall, Abstand besser": {"netztyp": T_BA, "n": DEFAULT_N, "c": DEFAULT_C, "seed": DEFAULT_SEED, "d": DEFAULT_D, "ni": 40, "obs": DEFAULT_OBS},
@@ -72,11 +72,11 @@ PRESETS = {
     "Fast alles befallen: mehr hilft nicht": {"netztyp": T_RANDOM, "n": DEFAULT_N, "c": DEFAULT_C, "seed": DEFAULT_SEED, "d": DEFAULT_D, "ni": 120, "obs": DEFAULT_OBS},
 }
 PRESET_HELP = {
-    "Zufallsnetz: die Quelle liegt in der Mitte (Voreinstellung)": "Ein Befall mit 30 Betrieben im Zufallsnetz: die Schätzer suchen die Mitte der befallenen Gruppe.",
+    "Zufallsnetz: knapp daneben (Voreinstellung)": "Ein Befall mit 30 Betrieben im Zufallsnetz: in diesem Lauf trifft keiner der drei Schätzer; die Rumor Centrality liegt im Mittel einen Schritt neben der Quelle, Distanzzentralität und Jordan-Zentrum zwei.",
     "Linie: der Satz": "Auf der Linie hat der Befall nur zwei Richtungen: die Quelle lässt sich kaum finden, und mit mehr Befallenen wird es schlechter.",
     "Baum mit drei Partnern: es geht": "Wächst der Befall schneller als eine Linie, bleibt die Chance auf einen Treffer bei einer festen Größe.",
-    "Skalenfrei: Treffer wie Zufall, Abstand besser": "Im Netz mit Superspreadern trifft kein Schätzer die Quelle öfter als Zufall, liegt aber näher an ihr.",
-    "Ring: Distanz schlägt Rumor Centrality": "Auf nicht baumartigen Netzen ist die Rumor Centrality (mit BFS-Baum) nicht besser als die einfache Distanzzentralität.",
-    "Fast alles befallen: mehr hilft nicht": "Je mehr Betriebe befallen sind, desto weniger verrät ihre Menge über den Anfang.",
+    "Skalenfrei: Treffer wie Zufall, Abstand besser": "Im Netz mit Superspreadern trifft die Rumor Centrality (BFS-Näherung) die Quelle seltener als Zufall, liegt aber näher an ihr.",
+    "Ring: Distanz schlägt Rumor Centrality": "Bei 30 % Befallenen ist die Rumor Centrality (mit BFS-Baum) in den sechs gemessenen Netztypen nicht besser als die Distanzzentralität.",
+    "Fast alles befallen: mehr hilft nicht": "In den gemessenen Netzen mit 250 Betrieben (Experiment 3) sinkt die Trefferquote, je mehr Betriebe befallen sind.",
 }
-DEFAULT_PRESET_NAME = "Zufallsnetz: die Quelle liegt in der Mitte (Voreinstellung)"
+DEFAULT_PRESET_NAME = "Zufallsnetz: knapp daneben (Voreinstellung)"

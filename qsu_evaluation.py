@@ -156,7 +156,7 @@ def tree_cell(rows, d, ni):
 
 
 def verdict_trees(rows: list[dict]) -> tuple[str, str]:
-    """Verdikt zu E1: auf der Linie fällt die Trefferquote, ab d = 3 bleibt sie; Rumor Centrality und Distanz sind auf Bäumen dasselbe Maß."""
+    """Verdikt zu E1: auf der Linie fällt die Trefferquote, ab d = 3 bleibt sie; Rumor Centrality und Distanz haben auf Bäumen dieselben besten Kandidaten."""
     ds = sorted({r["d"] for r in rows})
     ns = sorted({r["ni"] for r in rows})
     if not rows or len(ns) < 2:
