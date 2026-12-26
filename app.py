@@ -113,6 +113,19 @@ Weiter unten: fünf Experimente (**🔬**), der Abschnitt **🚧 Wo die Annahmen
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/quellensuche-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Ein Befall wandert von Betrieb zu Betrieb. Man sieht, wen er getroffen hat, aber nicht, wo er begonnen hat. Ein naheliegender Tipp ist ein Betrieb in der Mitte der Betroffenen: Von dort aus gibt es besonders viele Reihenfolgen, in denen der Befall gerade diese Betriebe erreichen kann.
+
+Die Demo vergleicht solche Tipps mit blindem Raten. In einer langen Reihe von Betrieben wird die Suche mit wachsendem Befall immer aussichtsloser. In Netzen mit sehr gut vernetzten Betrieben kann das Zählen der Reihenfolgen sogar schlechter sein als Raten. Behandeln Sie das Ergebnis als Startpunkt einer Suche, nicht als Beweis. Netze und Befall sind erfunden.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/quellensuche-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert die Quellensuche", expanded=True):
     st.markdown(
         """
@@ -283,6 +296,26 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/quellensuche-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind das Netz und die Menge $S$ der befallenen Betriebe, ohne Reihenfolge. Gesucht ist die Quelle $v$, also der Betrieb, bei dem der Befall begann.
+
+| Symbol | Bedeutung |
+|---|---|
+| $S$, $E(S)$ | befallene Betriebe; Verbindungen zwischen $S$ und dem Rest |
+| $v$, $\hat v$ | ein Kandidat für die Quelle; der gewählte Tipp |
+| $\sigma$ | eine Reihenfolge, in der der Befall die Betriebe erreicht haben kann |
+| $k$ | Zahl der befallenen Betriebe |
+| $n$ | Zahl der Knoten des Baums, für den $R(v)$ gerechnet wird |
+| $T_u^v$ | Zahl der Knoten im Teilbaum von $u$, wenn $v$ die Wurzel ist |
+| $R(v)$ | Zahl der zulässigen Reihenfolgen mit Start in $v$ |
+| $p$, $c$ | bisherige Wurzel und ihr Nachbar, der neue Wurzel wird |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/quellensuche-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Wachstum.** Zu einem Zeitpunkt seien die Betriebe der Menge $S$ befallen, und $E(S)$ sei die Menge der Kanten zwischen $S$ und dem Rest. Der Befall springt über eine gleichverteilt gewählte Kante aus $E(S)$; ein Betrieb $w \notin S$ wird mit Wahrscheinlichkeit
